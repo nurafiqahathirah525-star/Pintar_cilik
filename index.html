@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0a8">
+<title>PINTAR CILIK | TZ EDU KIDS</title>
+<style>
+:root{--ink:#34415d;--cream:#fff9e9;--yellow:#ffe17a;--pink:#ffd5e8;--blue:#ccecff;--green:#cef3d9;--purple:#e3d7ff;--shadow:0 7px 0 rgba(50,65,93,.10)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Arial,sans-serif;background:radial-gradient(circle at 10% 5%,#fff 0 2px,transparent 3px),var(--cream);background-size:28px 28px;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer;touch-action:manipulation}
+header{position:relative;text-align:center;padding:22px 14px 18px;background:linear-gradient(135deg,#ffe17a,#ffd1e5);border-radius:0 0 34px 34px;box-shadow:0 5px 0 #f4d9a0}
+header h1{margin:0;font-size:clamp(27px,6vw,38px);letter-spacing:1px;color:#405477;text-shadow:2px 2px #fff}
+header p{margin:6px 0 0;font-size:14px}
+.topline{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin-top:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#fff;padding:9px 15px;border-radius:30px;font-weight:bold;box-shadow:0 3px 0 #e7e7e7}
+.sound-toggle{border:0;background:#fff;border-radius:30px;padding:9px 14px;font-weight:bold;box-shadow:0 3px 0 #e7e7e7}
+.container{max-width:980px;margin:auto;padding:16px}
+.welcome{text-align:center;padding:12px 5px 18px}
+.welcome h2{font-size:25px;margin:8px}
+.namebox{width:min(100%,320px);padding:13px;border:3px solid #d8e3f6;border-radius:18px;text-align:center;background:#fff;font-size:16px}
+.mascot{font-size:70px;display:inline-block;animation:bob 2s infinite ease-in-out;filter:drop-shadow(0 4px 0 #e9d6b9)}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.worlds{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.world{border:0;border-radius:26px;padding:22px 14px;min-height:165px;color:var(--ink);font-size:18px;font-weight:900;box-shadow:var(--shadow);transition:transform .12s,filter .12s}
+.world span{display:block;font-size:48px;margin-bottom:8px}
+.read{background:linear-gradient(145deg,#d5f0ff,#b9e2ff)}.write{background:linear-gradient(145deg,#ffe0ec,#ffc6dc)}.count{background:linear-gradient(145deg,#dcf9df,#b9edcb)}.play{background:linear-gradient(145deg,#e9e0ff,#d7c9ff)}
+button:active,.pressed{transform:translateY(4px) scale(.98)!important;filter:brightness(.97)}
+.section{display:none;background:#fff;border:3px solid #f0eddf;border-radius:28px;padding:18px;margin-top:18px;box-shadow:0 7px 20px #34415d12}
+.section.active{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+.section h2{text-align:center;margin:8px 0 14px}
+.back,.action,.menu-buttons button{border:0;border-radius:16px;padding:12px 15px;font-weight:bold;color:var(--ink);box-shadow:0 4px 0 rgba(50,65,93,.10);transition:.12s}
+.back{background:#edf0f7}
+.menu-buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:16px 0}
+.menu-buttons button{background:#e6efff}
+.menu-buttons button.selected{background:#ffe28a;outline:3px solid #f2c64b}
+.learning-card{background:linear-gradient(145deg,#fff9df,#fff1c2);border:2px solid #ffedb0;border-radius:24px;padding:18px 12px;text-align:center;margin:16px 0}
+.big{font-size:clamp(54px,12vw,82px);font-weight:900;margin:8px;color:#465b83;line-height:1.1}
+.desc{min-height:24px;margin:7px}
+.action{background:#e4efff;margin:4px}
+.action.primary{background:#ffe17a}
+.message{text-align:center;font-weight:bold;min-height:28px;margin:12px 0}
+.small-note{background:#f1f6ff;padding:12px;border-radius:15px;font-size:14px;line-height:1.55}
+.tile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:9px;margin:15px 0}
+.tile{border:2px solid #e2e9f5;background:#f7faff;border-radius:17px;min-height:72px;font-size:25px;font-weight:900;color:#405477;box-shadow:0 3px 0 #e8edf4}
+.tile small{display:block;font-size:10px;font-weight:bold;color:#7b87a0}
+.tile:nth-child(4n+1){background:#e7f5ff}.tile:nth-child(4n+2){background:#fff0f6}.tile:nth-child(4n+3){background:#effbe9}.tile:nth-child(4n){background:#f2edff}
+.answer-list{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:15px}
+.answer-list button{padding:14px;border:2px solid #d7e4f5;background:#f4f8ff;border-radius:16px;font-size:19px;font-weight:bold;color:var(--ink)}
+canvas{display:block;width:100%;height:230px;border:3px dashed #b7c9e8;border-radius:17px;background:#fffdf5;touch-action:none}
+.picture-card{border:2px solid #e9edf5;background:#fff;border-radius:22px;padding:14px;text-align:center}
+.picture-emoji{font-size:72px;line-height:1.2}
+.match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-top:12px}
+.match-grid button{border:2px solid #dce6f4;background:#f7faff;border-radius:16px;padding:13px;font-weight:900;font-size:18px;color:var(--ink)}
+.match-grid button.correct{background:#d9f7df;border-color:#69c783}
+footer{text-align:center;padding:24px;font-size:12px;color:#7d8493}
+#confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.confetti-piece{position:absolute;top:-20px;font-size:20px;animation:fall 1.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+.progress{height:10px;background:#edf0f7;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#72d7a0,#ffe17a);transition:width .3s}
+@media(max-width:480px){.container{padding:12px}.section{padding:14px}.world{min-height:145px}.tile-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div id="confetti"></div>
+<header>
+  <h1>🌟 PINTAR CILIK</h1>
+  <p>by TZ EDU KIDS</p>
+  <p>Belajar Sambil Bermain, Membesar Menjadi Pintar!</p>
+  <div class="topline">
+    <div class="pill">⭐ <span id="starCount">0</span> Bintang</div>
+    <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊 Bunyi: ON</button>
+  </div>
+</header>
+
+<div class="container">
+<div id="home">
+  <div class="welcome">
+    <div class="mascot" aria-label="Maskot arnab">🐰</div>
+    <h2>Hai, adik! Jom bermain! 👋</h2>
+    <p>Siapa nama adik?</p>
+    <input class="namebox" id="childName" placeholder="Masukkan nama adik" maxlength="24">
+    <p id="welcomeMessage">Jom kita belajar bersama!</p>
+  </div>
+  <div class="worlds">
+    <button class="world read" onclick="openWorld('reading')"><span>📚</span>DUNIA MEMBACA<small>Huruf, suku kata & perkataan</small></button>
+    <button class="world write" onclick="openWorld('writing')"><span>✏️</span>DUNIA MENULIS<small>Latihan menulis dengan jari</small></button>
+    <button class="world count" onclick="openWorld('counting')"><span>🔢</span>DUNIA MENGIRA<small>Nombor 1 hingga 100</small></button>
+    <button class="world play" onclick="openWorld('matching')"><span>🧩</span>PERMAINAN GAMBAR<small>Padankan gambar dan perkataan</small></button>
+  </div>
+</div>
+
+<!-- MEMBACA -->
+<div id="reading" class="section">
+  <button class="back" onclick="goHome()">⬅ Kembali</button>
+  <h2>📚 Dunia Membaca</h2>
+  <p>Pilih kad pembelajaran. Tekan kad untuk dengar sebutan.</p>
+  <div class="menu-buttons" id="readingMenus">
+    <button onclick="setReading('Huruf A–Z',alphabet,'letters')">Huruf A–Z</button>
+    <button onclick="setReading('Bunyi Vokal',vowels,'vowels')">Bunyi Vokal</button>
+    <button onclick="setReading('Suku Kata Terbuka',openSyllables,'open')">Suku Kata Terbuka</button>
+    <button onclick="setReading('Suku Kata Tertutup',closedSyllables,'closed')">Suku Kata Tertutup</button>
+    <button onclick="setReading('Diftong',diphthongs,'diphthongs')">Diftong</button>
+    <button onclick="setReading('Digraf',digraphs,'digraphs')">Digraf</button>
+    <button onclick="setReading('Gabungan Suku Kata',words,'words')">Gabungan Suku Kata</button>
+  </div>
+  <div class="small-note">💡 Cara belajar: sentuh kad untuk mendengar sebutan. Untuk rakaman suara asal, tekan butang rakaman bagi kumpulan yang berkenaan.</div>
+  <div class="learning-card">
+    <h3 id="readingTitle">Kenali Huruf</h3>
+    <div class="big" id="readingItem">A</div>
+    <p class="desc" id="readingDescription">Sentuh kad untuk mendengar.</p>
+    <button class="action primary" onclick="speakReading()">🔊 Dengar Sebutan</button>
+    <button class="action" onclick="nextReading()">Seterusnya ➡</button>
+    <div class="progress"><span id="readProgress"></span></div>
+    <p id="readCounter"></p>
+  </div>
+  <div class="learning-card">
+    <h3>🎙️ Rakaman Suara Asal</h3>
+    <p id="recordingHint">Pilih kategori untuk mendengar rakaman.</p>
+    <button class="action primary" onclick="playOriginalRecording()">▶ Dengar Rakaman Kumpulan Ini</button>
+    <button class="action" onclick="stopOriginalRecording()">⏹ Hentikan</button>
+  </div>
+  <div class="message" id="readingMessage"></div>
+</div>
+
+<!-- MENULIS -->
+<div id="writing" class="section">
+  <button class="back" onclick="goHome()">⬅ Kembali</button>
+  <h2>✏️ Dunia Menulis</h2>
+  <p style="text-align:center">Jom berlatih menulis huruf dan nombor menggunakan jari!</p>
+  <div class="learning-card">
+    <p>Tulis ikut contoh ini:</p>
+    <div class="big" id="writingItem">A</div>
+    <button class="action" onclick="speak(document.getElementById('writingItem').textContent)">🔊 Dengar</button>
+    <button class="action" onclick="nextWriting()">Tukar Huruf / Nombor</button>
+  </div>
+  <p><b>Ruang latihan:</b> Gunakan jari untuk menulis di sini.</p>
+  <canvas id="drawingCanvas"></canvas>
+  <div class="menu-buttons">
+    <button class="action" onclick="clearCanvas()">🧹 Padam</button>
+    <button class="action primary" onclick="nextWriting()">Seterusnya ➡</button>
+  </div>
+</div>
+
+<!-- MENGIRA -->
+<div id="counting" class="section">
+  <button class="back" onclick="goHome()">⬅ Kembali</button>
+  <h2>🔢 Dunia Mengira</h2>
+  <p style="text-align:center">Kenali nombor 1 hingga 100.</p>
+  <div class="learning-card">
+    <div class="big" id="numberItem">1</div>
+    <h3 id="numberName">Satu</h3>
+    <button class="action" onclick="speakNumber()">🔊 Dengar Sebutan</button>
+    <button class="action primary" onclick="nextNumber()">Nombor Seterusnya ➡</button>
+  </div>
+  <h3 style="text-align:center">🎯 Kuiz Nombor</h3>
+  <p id="countQuestion" style="text-align:center"></p>
+  <div class="answer-list" id="countAnswers"></div>
+  <div class="message" id="countMessage"></div>
+</div>
+
+<!-- PADAN GAMBAR -->
+<div id="matching" class="section">
+  <button class="back" onclick="goHome()">⬅ Kembali</button>
+  <h2>🧩 Permainan Padankan Gambar</h2>
+  <p style="text-align:center">Lihat gambar. Kemudian pilih perkataan yang betul.</p>
+  <div class="picture-card">
+    <div class="picture-emoji" id="matchPicture">👕</div>
+    <h3 id="matchPrompt">Apakah nama gambar ini?</h3>
+    <button class="action" onclick="speak(matchItems[matchIndex].word)">🔊 Dengar perkataan</button>
+  </div>
+  <div class="match-grid" id="matchAnswers"></div>
+  <div class="message" id="matchMessage"></div>
+  <div style="text-align:center"><button class="action primary" onclick="nextMatch()">Soalan Seterusnya ➡</button></div>
+</div>
+</div>
+<footer>© TZ EDU KIDS | PINTAR CILIK 🐰</footer>
+
+<audio id="originalAudio" preload="none"></audio>
+<script>
+// DATA PEMBELAJARAN
+const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+const vowels=[
+ {display:"A",audio:"A",note:"A – bunyi vokal A"},
+ {display:"E",audio:"E",note:"E – kenali bunyi e taling dan e pepet"},
+ {display:"I",audio:"I",note:"I – bunyi vokal I"},
+ {display:"O",audio:"O",note:"O – bunyi vokal O"},
+ {display:"U",audio:"U",note:"U – bunyi vokal U"}
+];
+const openSyllables=[];
+const consonants=[
+ ["b","ba be be bi bo bu"],["c","ca ce ce ci co cu"],["d","da de de di do du"],
+ ["f","fa fe fe fi fo fu"],["g","ga ge ge gi go gu"],["h","ha he he hi ho hu"],
+ ["j","ja je je ji jo ju"],["k","ka ke ke ki ko ku"],["l","la le le li lo lu"],
+ ["m","ma me me mi mo mu"],["n","na ne ne ni no nu"],["p","pa pe pe pi po pu"],
+ ["q","qa qi qu"],["r","ra re re ri ro ru"],["s","sa se se si so su"],
+ ["t","ta te ti to tu"],["v","va ve vi vo vu"],["w","wa we we wi wo wu"],
+ ["x","xe xi"],["y","ya yi yo yu"],["z","za ze ze zi zo zu"]
+];
+consonants.forEach(([letter,line])=>{
+ const parts=line.split(" ");
+ parts.forEach((syllable,i)=>{
+   const isE=syllable.endsWith("e");
+   openSyllables.push({display:syllable,audio:syllable,note:isE?(i===1?"Suku kata dengan bunyi e taling.":"Suku kata dengan bunyi e pepet."):"Sentuh untuk dengar sebutan "+syllable.toUpperCase()+"."});
+ });
+});
+const closedSyllables=("ak ik uk ek ek ok at it ut et et ot am im um em em om an in un en en on al il ul el el ol ah ih uh eh eh oh ar ir ur er er or as is us es os ap ip up ep ep op ab ib ub ob ad id ud od").split(" ");
+const diphthongs="ai au ia iu io ua ui".split(" ");
+const digraphs="nga ngi ngu nge nge ngo nya nyi nyu nye nye nyo ang ing ung eng eng ong sya syi syu sye kha khi khu khe".split(" ");
+const words=["ba + ju = baju","bo + la = bola","bu + ku = buku","ma + ta = mata","ka + ki = kaki","i + kan = ikan","ma + kan = makan","pen + sel = pensel"];
+const recordings={
+ letters:"audio/Huruf.mp3",
+ vowels:"audio/Huruf dan bunyi vokal.mp3",
+ open:"audio/suku kata terbuka.mp3",
+ closed:"audio/suku kata tertutup.mp3",
+ diphthongs:"audio/diftong & digraf.mp3",
+ digraphs:"audio/diftong & digraf.mp3"
+};
+const matchItems=[
+ {word:"baju",emoji:"👕"},{word:"topi",emoji:"🧢"},{word:"teko",emoji:"🫖"},
+ {word:"sudu",emoji:"🥄"},{word:"rusa",emoji:"🦌"},{word:"feri",emoji:"⛴️"},
+ {word:"lidi",emoji:"🥢"},{word:"meja",emoji:"🪑"},{word:"guli",emoji:"🔵"},{word:"sawi",emoji:"🥬"},
+ {word:"ayam",emoji:"🐔"},{word:"nanas",emoji:"🍍"},{word:"lobak",emoji:"🥕"},
+ {word:"datuk",emoji:"👴"},{word:"kasut",emoji:"👟"},{word:"belon",emoji:"🎈"},
+ {word:"bakul",emoji:"🧺"},{word:"telur",emoji:"🥚"},{word:"sudip",emoji:"🍴"},{word:"sedih",emoji:"😢"},
+ {word:"petai",emoji:"🫛"},{word:"pisau",emoji:"🔪"},{word:"peria",emoji:"🥒"},
+ {word:"muzium",emoji:"🏛️"},{word:"biola",emoji:"🎻"},{word:"buaya",emoji:"🐊"},
+ {word:"duit",emoji:"💰"},{word:"limau",emoji:"🍋"},{word:"kedai",emoji:"🏪"},{word:"piano",emoji:"🎹"},
+ {word:"kucing",emoji:"🐱"},{word:"nyamuk",emoji:"🦟"},{word:"angsa",emoji:"🦢"},
+ {word:"anjing",emoji:"🐶"},{word:"pisang",emoji:"🍌"},{word:"terung",emoji:"🍆"},
+ {word:"bunga",emoji:"🌸"},{word:"syiling",emoji:"🪙"},{word:"khamis",emoji:"📅"},{word:"khemah",emoji:"⛺"}
+];
+
+// NAMA, BINTANG DAN KESAN
+let stars=Number(localStorage.getItem("pintarStars")||0);
+document.getElementById("starCount").textContent=stars;
+const nameInput=document.getElementById("childName");
+nameInput.value=localStorage.getItem("pintarName")||"";
+function updateWelcome(){
+ const name=nameInput.value.trim();
+ document.getElementById("welcomeMessage").textContent=name?"Selamat datang, "+name+"! 🌟":"Jom kita belajar bersama!";
+ localStorage.setItem("pintarName",name);
+}
+nameInput.addEventListener("input",updateWelcome);updateWelcome();
+let soundOn=true;
+function toggleSound(){
+ soundOn=!soundOn;
+ document.getElementById("soundToggle").textContent=soundOn?"🔊 Bunyi: ON":"🔇 Bunyi: OFF";
+ if(!soundOn) speechSynthesis.cancel();
+}
+function effect(freq=650,duration=.09){
+ if(!soundOn)return;
+ try{
+  const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  const c=new AC(),o=c.createOscillator(),g=c.createGain();
+  o.type="sine";o.frequency.value=freq;g.gain.setValueAtTime(.06,c.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,c.currentTime+duration);
+  o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration);
+  o.onended=()=>c.close();
+ }catch(e){}
+}
+document.addEventListener("click",e=>{if(e.target.closest("button"))effect(560,.055)},true);
+function addStar(amount=10){
+ stars+=amount;localStorage.setItem("pintarStars",stars);
+ document.getElementById("starCount").textContent=stars;
+}
+function celebrate(){
+ const box=document.getElementById("confetti");box.innerHTML="";
+ const bits=["⭐","✨","🎉","💛","🌈"];
+ for(let i=0;i<28;i++){const el=document.createElement("span");el.className="confetti-piece";
+ el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+"%";
+ el.style.animationDelay=Math.random()*.35+"s";box.appendChild(el);}
+ setTimeout(()=>box.innerHTML="",1700);
+}
+function openWorld(id){
+ document.getElementById("home").style.display="none";
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="writing")setTimeout(resizeCanvas,100);
+ if(id==="matching")showMatch();
+}
+function goHome(){
+ stopOriginalRecording();
+ document.getElementById("home").style.display="block";
+ document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+}
+function speak(text){
+ if(!("speechSynthesis" in window)){alert("Audio sebutan tidak disokong oleh pelayar ini.");return;}
+ speechSynthesis.cancel();
+ const msg=new SpeechSynthesisUtterance(String(text));
+ msg.lang="ms-MY";msg.rate=.78;msg.pitch=1.05;
+ if(soundOn)speechSynthesis.speak(msg);
+}
+
+// MEMBACA
+let currentReading=alphabet,readingIndex=0,readingTitle="Huruf A–Z",recordingKey="letters";
+function setReading(title,list,key){
+ currentReading=list;readingIndex=0;readingTitle=title;recordingKey=key;
+ document.getElementById("readingTitle").textContent=title;
+ document.querySelectorAll("#readingMenus button").forEach(b=>b.classList.remove("selected"));
+ const btn=[...document.querySelectorAll("#readingMenus button")].find(b=>b.textContent.trim()===title||b.textContent.trim().replace("Bunyi Vokal","Bunyi Vokal")===title);
+ if(btn)btn.classList.add("selected");
+ showReading();
+}
+function currentItemText(item){return typeof item==="object"?item.display:item;}
+function showReading(){
+ const item=currentReading[readingIndex],display=currentItemText(item);
+ document.getElementById("readingItem").textContent=display;
+ document.getElementById("readingDescription").textContent=typeof item==="object"?(item.note||"Sentuh untuk mendengar sebutan."):"Sentuh untuk mendengar sebutan.";
+ document.getElementById("readingMessage").textContent="";
+ document.getElementById("readCounter").textContent=(readingIndex+1)+" / "+currentReading.length;
+ document.getElementById("readProgress").style.width=((readingIndex+1)/currentReading.length*100)+"%";
+ document.getElementById("recordingHint").textContent="Rakaman asal: "+readingTitle+". Rakaman ini dimainkan sebagai satu trek penuh.";
+}
+function nextReading(){readingIndex=(readingIndex+1)%currentReading.length;showReading();speakReading();}
+function speakReading(){
+ const item=currentReading[readingIndex];
+ if(readingTitle==="Huruf A–Z"){speak(item);return;}
+ if(typeof item==="object"){speak(item.audio);return;}
+ speak(item);
+}
+const originalAudio=document.getElementById("originalAudio");
+function playOriginalRecording(){
+ const src=recordings[recordingKey];
+ if(!src){document.getElementById("readingMessage").textContent="Rakaman untuk kategori ini belum disediakan.";return;}
+ originalAudio.pause();originalAudio.currentTime=0;originalAudio.src=src;
+ originalAudio.play().catch(()=>document.getElementById("readingMessage").textContent="Tekan sekali lagi untuk membenarkan audio dimainkan.");
+}
+function stopOriginalRecording(){originalAudio.pause();originalAudio.currentTime=0;}
+
+// MENULIS & KANVAS
+let writingIndex=0;
+const writingItems=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ",..."abcdefghijklmnopqrstuvwxyz",...Array.from({length:100},(_,i)=>String(i+1))];
+function nextWriting(){writingIndex=(writingIndex+1)%writingItems.length;document.getElementById("writingItem").textContent=writingItems[writingIndex];clearCanvas();}
+const canvas=document.getElementById("drawingCanvas"),ctx=canvas.getContext("2d");
+let drawing=false;
+function resizeCanvas(){
+ const rect=canvas.getBoundingClientRect();if(!rect.width)return;
+ const dpr=window.devicePixelRatio||1,old=document.createElement("canvas");
+ old.width=canvas.width;old.height=canvas.height;
+ if(canvas.width&&canvas.height)old.getContext("2d").drawImage(canvas,0,0);
+ canvas.width=rect.width*dpr;canvas.height=rect.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.lineWidth=5;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#405477";
+ if(old.width&&old.height)ctx.drawImage(old,0,0,old.width,old.height,0,0,rect.width,rect.height);
+}
+window.addEventListener("resize",()=>{if(document.getElementById("writing").classList.contains("active"))resizeCanvas()});
+function getPosition(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+canvas.addEventListener("pointerdown",e=>{e.preventDefault();drawing=true;const p=getPosition(e);ctx.beginPath();ctx.moveTo(p.x,p.y);if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{if(!drawing)return;e.preventDefault();const p=getPosition(e);ctx.lineTo(p.x,p.y);ctx.stroke()});
+function stopDrawing(){drawing=false;ctx.closePath()}
+canvas.addEventListener("pointerup",stopDrawing);canvas.addEventListener("pointercancel",stopDrawing);canvas.addEventListener("lostpointercapture",stopDrawing);
+function clearCanvas(){const r=canvas.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height)}
+
+// MENGIRA
+function numberInMalay(n){
+ const names=["kosong","satu","dua","tiga","empat","lima","enam","tujuh","lapan","sembilan"];
+ if(n===100)return"seratus";if(n<=10)return names[n];if(n===11)return"sebelas";
+ if(n<20)return names[n-10]+" belas";
+ if(n%10===0)return names[Math.floor(n/10)]+" puluh";
+ return names[Math.floor(n/10)]+" puluh "+names[n%10];
+}
+let numberIndex=1;
+function showNumber(){document.getElementById("numberItem").textContent=numberIndex;document.getElementById("numberName").textContent=numberInMalay(numberIndex)}
+function nextNumber(){numberIndex=numberIndex>=100?1:numberIndex+1;showNumber();speakNumber()}
+function speakNumber(){speak(numberInMalay(numberIndex))}
+showNumber();
+let correctNumber=5;
+function makeQuiz(){
+ correctNumber=Math.floor(Math.random()*100)+1;
+ document.getElementById("countQuestion").textContent="Pilih nombor "+numberInMalay(correctNumber)+".";
+ const options=new Set([correctNumber]);while(options.size<4)options.add(Math.floor(Math.random()*100)+1);
+ const area=document.getElementById("countAnswers");area.innerHTML="";
+ [...options].sort(()=>Math.random()-.5).forEach(n=>{
+  const b=document.createElement("button");b.textContent=n;b.onclick=()=>checkAnswer(n);area.appendChild(b);
+ });
+ document.getElementById("countMessage").textContent="";
+}
+function checkAnswer(n){
+ const message=document.getElementById("countMessage");
+ if(n===correctNumber){
+  message.textContent="🎉 Hebat! Jawapan betul!";addStar();celebrate();speak("Hebat! Jawapan betul!");
+  document.querySelectorAll("#countAnswers button").forEach(b=>b.disabled=true);
+  setTimeout(makeQuiz,1400);
+ }else{message.textContent="😊 Cuba lagi. Adik pasti boleh!";speak("Cuba lagi.");}
+}
+makeQuiz();
+
+// PADAN GAMBAR
+let matchIndex=0,matchScore=0;
+function showMatch(){
+ const item=matchItems[matchIndex%matchItems.length];
+ document.getElementById("matchPicture").textContent=item.emoji;
+ document.getElementById("matchPrompt").textContent="Apakah nama gambar ini?";
+ const choices=new Set([item.word]);
+ while(choices.size<4){choices.add(matchItems[Math.floor(Math.random()*matchItems.length)].word)}
+ const arr=[...choices].sort(()=>Math.random()-.5),area=document.getElementById("matchAnswers");area.innerHTML="";
+ arr.forEach(word=>{
+  const b=document.createElement("button");b.textContent=word;
+  b.onclick=()=>checkMatch(word,b);area.appendChild(b);
+ });
+ document.getElementById("matchMessage").textContent="";
+}
+function checkMatch(word,button){
+ const answer=matchItems[matchIndex%matchItems.length].word;
+ if(word===answer){
+  document.getElementById("matchMessage").textContent="🌟 Betul! Pandainya adik!";
+  button.classList.add("correct");document.querySelectorAll("#matchAnswers button").forEach(b=>b.disabled=true);
+  addStar();celebrate();speak(answer);
+ }else{document.getElementById("matchMessage").textContent="Belum tepat. Cuba lagi ya!";speak("Cuba lagi.");}
+}
+function nextMatch(){matchIndex=(matchIndex+1)%matchItems.length;showMatch()}
+</script>
+</body>
+</html>
